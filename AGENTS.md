@@ -32,9 +32,12 @@ carry on without asking.
 
 These apply to every app, new and current.
 
+- These rules are for picking a date or a day. They do not change how a date
+  is shown, such as the month in a calendar header.
 - Every date can be typed. Day, month and year can be typed straight in, so
-  a screen like sign-up goes quickly. A calendar view is welcome as a second
-  way in, never the only way.
+  a screen like sign-up goes quickly. Keep a calendar picker as a second way
+  in, for when you know it is next Monday but not its date. It is never the
+  only way.
 - Nobody should have to spam arrow buttons to reach a far date, such as a
   birthday at sign-up. Month and day are lists you scroll through, and the
   year can be typed or clicked forward and back for a change of a year or two.
