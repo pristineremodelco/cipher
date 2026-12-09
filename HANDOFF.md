@@ -105,6 +105,10 @@ No ads, no account, no network.
   like leftovers of merged PRs. Check before deleting.
 
 ## Log
+- 2026-12-07 Claude Code: added the owner's date and password form rules (set
+  2026-12-06) to CLAUDE.md and AGENTS.md. Docs only. Not yet following them:
+  the date input in the tools form (src/components/Form.tsx) is the browser's
+  own date box. No password fields.
 - 2026-11-20 Claude Code: folded what was unique to #17 into #16. Paste now
   drops currency signs, reads 1,200 as thousands and 1,5 as a decimal
   comma, takes x as times only between numbers, and accepts squared and
