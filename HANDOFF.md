@@ -36,8 +36,8 @@ No ads, no account, no network.
   GitHub (the `screens` job in `checks.yml`).
 - Branch `claude/project-thread-xwbxcf` (draft PR #15, not merged) rewrites
   the privacy policy and terms for what Cipher actually does. It leaves
-  three bracketed placeholders for the owner: effective date, liability
-  cap and where disputes are heard. Children wording is settled.
+  one bracketed placeholder: the effective date, set on the day it
+  merges. Children, liability and disputes are settled.
 - Every push to `main` tests, builds and publishes to GitHub Pages at
   https://pristineremodelco.github.io/cipher/.
 - The same push also runs the Cloudflare workflow, which builds for the
@@ -85,11 +85,9 @@ No ads, no account, no network.
 
 ## Open questions
 
-- Legal pages (draft PR #15): liability cap of $50 or 12 months of fees
-  (that second one comes to zero while Cipher is free); disputes in the state courts of the company's home
-  county or small claims where the user lives, no arbitration; effective
-  date. Fill all three in the three copies (privacy.html, terms.html and
-  offline.html) before merging.
+- Legal pages (draft PR #15): only the effective date is left. Set it to
+  the day the PR merges, in all three copies (privacy.html, terms.html and
+  offline.html).
 - `src/lib/rates.ts` still asks `api.frankfurter.app`, which now redirects
   to `api.frankfurter.dev/v1`. It works with the extra hop. Moving the
   address is a separate change.
@@ -132,7 +130,9 @@ No ads, no account, no network.
   saved history: up to 100 saved entries with notes, kept apart from the
   200, and dates and times on each entry. 2026-12-20: the owner chose
   all ages, with a note that children under 13 should have a parent's
-  permission. Liability cap, disputes and effective date still open.
+  permission. Same day: $50 liability cap; disputes in small claims
+  court in the county named in the terms, or that county's state courts
+  if too large; no arbitration. Only the effective date is left.
 - 2026-12-07 Claude Code: added the owner's date and password form rules (set
   2026-12-06) to CLAUDE.md and AGENTS.md. Docs only. Not yet following them:
   the date input in the tools form (src/components/Form.tsx) is the browser's
