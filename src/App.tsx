@@ -62,7 +62,7 @@ export default function App() {
     saveTape(tape)
   }, [tape])
 
-  // Once the calculator is up, fetch the other screens in the background.
+  // Once the calculator has drawn, fetch the other screens behind it.
   useEffect(warmScreens, [])
 
   const format = useMemo(

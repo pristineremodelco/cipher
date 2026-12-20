@@ -113,7 +113,10 @@ No ads, no account, no network.
   its width measures once and guesses the size instead of stepping down 5%
   at a time (up to 13 forced layouts down to 1, `test/fit.test.ts`). The
   history beside the keypad is no longer drawn again on every key. Exchange
-  rates go straight to api.frankfurter.dev/v1, skipping the redirect. Lint,
+  rates go straight to api.frankfurter.dev/v1, skipping the redirect. On
+  the first `screens` run the currency screen loaded live rates for the
+  first time (on main it never had), which showed the Refresh button was
+  under 30px tall; it is now 36px. Lint,
   308 unit tests and the build pass here; the browser suites run in the
   `screens` job on the PR (no browser in this session).
 - 2026-12-07 Claude Code: added the owner's date and password form rules (set

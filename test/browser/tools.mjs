@@ -118,7 +118,7 @@ const RATES = { base: 'USD', date: '2026-08-28', rates: { USD: 1, EUR: 0.92, GBP
 {
   const { context, page } = await open(browser, { settings: { mode: 'tools', tool: 'currency' } })
   const t = tally('currency, with nothing')
-  await page.route('**/api.frankfurter.*/**', (route) => route.abort())
+  await page.route(/api\.frankfurter\.(app|dev)\//, (route) => route.abort())
   await page.reload({ waitUntil: 'networkidle' })
   await page.waitForSelector('.offline', { timeout: 15000 })
   t.is('it says there are no rates', (await page.textContent('.offline strong')).trim(), 'No rates yet')
@@ -132,7 +132,7 @@ const RATES = { base: 'USD', date: '2026-08-28', rates: { USD: 1, EUR: 0.92, GBP
     settings: { mode: 'tools', tool: 'currency', currencyFrom: 'USD', currencyTo: 'EUR' },
   })
   const t = tally('currency, on what it had')
-  await page.route('**/api.frankfurter.*/**', (route) => route.abort())
+  await page.route(/api\.frankfurter\.(app|dev)\//, (route) => route.abort())
   await page.evaluate(
     (rates) => localStorage.setItem('calculator.rates.v1', JSON.stringify({ ...rates, fetchedAt: Date.now() - 1000 * 60 * 60 * 30 })),
     RATES,
@@ -154,7 +154,7 @@ const RATES = { base: 'USD', date: '2026-08-28', rates: { USD: 1, EUR: 0.92, GBP
     settings: { mode: 'tools', tool: 'currency', currencyFrom: 'USD', currencyTo: 'EUR' },
   })
   const t = tally('currency, answered')
-  await page.route('**/api.frankfurter.*/**', (route) =>
+  await page.route(/api\.frankfurter\.(app|dev)\//, (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',

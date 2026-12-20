@@ -1,32 +1,44 @@
-import { lazy } from 'react'
+import { createElement, lazy, type ComponentType } from 'react'
 
 /**
  * The screens that are not on show when the app opens: Convert, Tools,
  * Settings and the list of keyboard keys.
  *
  * Each is its own file, so the first paint only has to read the calculator.
- * The first draw of one of these waits a moment for its file; `warmScreens`
- * fetches all of them once the app has drawn and gone quiet, so by the time
- * anybody taps one it is already here. That also means a session has every
- * file it needs before an update can replace them on the server.
+ * `warmScreens` starts fetching all of them as soon as the calculator has
+ * drawn, so by the time anybody taps one it is already here, and from then on
+ * it draws straight away, in the same frame as the tap. That also means a
+ * session has every file it needs before an update can replace them on the
+ * server. Only a tap that beats the fetch waits for it.
  */
-const loadConverter = () => import('./Converter')
-const loadTools = () => import('./Tools')
-const loadSettings = () => import('./SettingsPanel')
-const loadKeyList = () => import('./KeyList')
-
-export const Converter = lazy(() => loadConverter().then((m) => ({ default: m.Converter })))
-export const Tools = lazy(() => loadTools().then((m) => ({ default: m.Tools })))
-export const SettingsPanel = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPanel })))
-export const KeyList = lazy(() => loadKeyList().then((m) => ({ default: m.KeyList })))
-
-/** Fetches every screen above in the background. Failing here is harmless: opening one tries again. */
-export function warmScreens(): void {
-  const all = () => {
-    for (const load of [loadSettings, loadConverter, loadTools, loadKeyList]) load().catch(() => undefined)
+function screen<P extends object>(load: () => Promise<ComponentType<P>>) {
+  let ready: ComponentType<P> | null = null
+  const fetch = () =>
+    load().then((component) => {
+      ready = component
+      return component
+    })
+  const Waiting = lazy(() => fetch().then((component) => ({ default: component })))
+  // React's own lazy waits a turn even for a file it already has, which
+  // leaves an empty sheet on screen for a frame. Once the file is here this
+  // draws the screen itself.
+  function Screen(props: P) {
+    return ready ? createElement(ready, props) : createElement(Waiting, props)
   }
-  const idle = (window as unknown as { requestIdleCallback?: (run: () => void, options?: { timeout: number }) => void })
-    .requestIdleCallback
-  if (idle) idle(all, { timeout: 2000 })
-  else window.setTimeout(all, 1000)
+  return { Screen, fetch }
+}
+
+const converter = screen(() => import('./Converter').then((m) => m.Converter))
+const tools = screen(() => import('./Tools').then((m) => m.Tools))
+const settings = screen(() => import('./SettingsPanel').then((m) => m.SettingsPanel))
+const keyList = screen(() => import('./KeyList').then((m) => m.KeyList))
+
+export const Converter = converter.Screen
+export const Tools = tools.Screen
+export const SettingsPanel = settings.Screen
+export const KeyList = keyList.Screen
+
+/** Fetches every screen above. Failing here is harmless: opening one tries again. */
+export function warmScreens(): void {
+  for (const { fetch } of [settings, converter, tools, keyList]) fetch().catch(() => undefined)
 }
