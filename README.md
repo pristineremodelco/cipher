@@ -344,6 +344,8 @@ src/
     eyedropper.ts    a colour off the screen, where the browser allows it
   components/
     keys.ts          what is on the pad, and nothing about how it is drawn
+    screens.ts       Convert, Tools, Settings and the key list, each loaded on
+                     its own after the calculator, then fetched in the background
     Converter.tsx    by category or simple: a pair, a picker, and a pad
     Confirm.tsx      a button that asks once before it does what cannot be undone
     History.tsx      the history list: search, saved entries, days, notes

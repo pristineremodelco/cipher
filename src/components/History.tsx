@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { memo, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { displayRuns } from '../lib/calcinput'
 import { formatNumber, type NumberFormat } from '../lib/calc'
 import {
@@ -23,8 +23,11 @@ import { useSettings, useSpell } from '../store'
  * beside the keypad on a wide screen cannot drift apart. What a tap on a row
  * does to the display belongs to the calculator, so it comes in as two
  * callbacks rather than being reached for from in here.
+ *
+ * Memoised: beside the keypad it is on screen while every digit goes in, and
+ * nothing it shows changes until an answer is added to it.
  */
-export function HistoryList({
+export const HistoryList = memo(function HistoryList({
   tape,
   setTape,
   format,
@@ -144,7 +147,7 @@ export function HistoryList({
       </div>
     </div>
   )
-}
+})
 
 /** A one line note, saved on Enter or when it loses focus, and left as it was on Escape. */
 function NoteField({ initial, onDone }: { initial: string; onDone: (note: string) => void }) {

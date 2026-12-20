@@ -22,12 +22,9 @@ No ads, no account, no network.
   left alone by Clear, up to 100), a one line Note, and Delete per row. Still
   stored only in the browser, under `calculator.tape.v1`; old saves load
   unchanged because the two new fields are optional.
-- Themes, keyboard keys and desktop (brief 28) are on branch
-  `claude/project-thread-ilpszx`, draft #16 against main, not merged.
-  #17 (`claude/project-thread-53tiv9`) is a second take on the same brief
-  from another session; the two touch the same files, so only one should
-  be merged. What was unique to #17 has been folded into #16 (2026-11-20),
-  so #16 alone covers both. Brass (light) and Roast (dark) palettes. Delete removes the
+- Themes, keyboard keys and desktop (brief 28) merged as #16 on 2026-11-24.
+  #17, a second take on the same brief, was closed; what was unique to it
+  had been folded into #16. Brass (light) and Roast (dark) palettes. Delete removes the
   piece after the cursor and Escape clears; Ctrl or Cmd C and V copy the
   answer and paste a typed sum; Alt 1, 2, 3 switch screens, Alt H shows
   history, `?` lists the keys. Pop-up sheets take focus and give it back,
@@ -67,13 +64,12 @@ No ads, no account, no network.
 
 ## Next steps
 
-1. Choose between #16 and #17 for brief 28 and close the other. Look at
-   the chosen one on a laptop before it goes live.
+1. Speed pass (2026-12-20) is a draft PR from `claude/project-thread-j0q4c0`.
+   Look at Convert, Tools and Settings on a phone after it merges.
 2. Pick one deploy path. Both the Cloudflare workflow and Cloudflare's own
    Workers Builds publish each merge to main; check in the dashboard whether
    Workers Builds runs the tests, and turn one of them off.
-3. `src/lib/rates.ts` asks api.frankfurter.app, which now redirects to
-   api.frankfurter.dev/v1. Point it at the new address.
+3. The privacy pages still name frankfurter.app; #15 rewrites them.
 4. Test the Android app on a phone (sideload a debug build) before a
    release build.
 5. Optional later: attach a custom domain on the Worker under Settings,
@@ -97,14 +93,29 @@ No ads, no account, no network.
 - #13 `docs/children-privacy`: Children section in the privacy policy and the
   offline copy, effective November 18, 2026.
 - #14 `claude/project-thread-53tiv9`: saved history (brief 27). Merged 2026-11-19.
+- #15 `claude/project-thread-xwbxcf`: privacy and terms rewrite, draft, waits
+  on the owner's decisions.
 - #16 `claude/project-thread-ilpszx`: themes, keyboard keys and desktop
-  (brief 28), draft against main.
-- #17 `claude/project-thread-53tiv9` (reused after #14 merged): another take
-  on brief 28. Overlaps #16.
-- `cursor/performance-audit-8a43` and `cursor/update-banner-copy-f442` look
-  like leftovers of merged PRs. Check before deleting.
+  (brief 28). Merged 2026-11-24.
+- #17 `claude/project-thread-53tiv9`: another take on brief 28. Closed; the
+  branch is still on GitHub and can be deleted.
+- #19 to #26 (Dependabot) closed; #27 brought the same updates. Two of their
+  branches, `dependabot/npm_and_yarn/brace-expansion-2.1.8` and
+  `dependabot/npm_and_yarn/serialize-javascript-7.1.5`, are still on GitHub
+  and can be deleted: main's lockfile already has those versions.
+- `claude/project-thread-j0q4c0`: speed pass, draft PR (2026-12-20).
 
 ## Log
+- 2026-12-20 Claude Code: speed pass. Convert, Tools, Settings and the key
+  list load as their own files (`src/components/screens.ts`) and are fetched
+  in the background once the calculator is up; the first file drops from
+  321 KB to 266 KB (100 KB to 85 KB compressed). Fitting a long reading to
+  its width measures once and guesses the size instead of stepping down 5%
+  at a time (up to 13 forced layouts down to 1, `test/fit.test.ts`). The
+  history beside the keypad is no longer drawn again on every key. Exchange
+  rates go straight to api.frankfurter.dev/v1, skipping the redirect. Lint,
+  308 unit tests and the build pass here; the browser suites run in the
+  `screens` job on the PR (no browser in this session).
 - 2026-12-07 Claude Code: added the owner's date and password form rules (set
   2026-12-06) to CLAUDE.md and AGENTS.md. Docs only. Not yet following them:
   the date input in the tools form (src/components/Form.tsx) is the browser's
