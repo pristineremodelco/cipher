@@ -116,6 +116,10 @@ No ads, no account, no network.
   like leftovers of merged PRs. Check before deleting.
 
 ## Log
+- 2026-12-20 Claude Code: support and legal contact address is now
+  contact@pristineremodelco.com (owner's request) in src/lib/support.ts,
+  public/privacy.html, public/terms.html, public/support.html and both
+  sections of public/offline.html. On draft PR #15.
 - 2026-11-19 Claude Code: privacy and terms rewritten for Cipher, checked
   against the code on main. Privacy now lists every stored key (settings,
   the 200-entry tape and memory, score sheets and player names, cached
