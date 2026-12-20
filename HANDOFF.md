@@ -108,6 +108,7 @@ No ads, no account, no network.
 - `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, draft PR #28 (2026-12-20).
 
 ## Log
+- 2026-12-20 Claude Code: on #28, the support address is now contact@pristineremodelco.com in Settings, the support, privacy and terms pages and the offline copy (the owner's choice for all his apps). New browser suite `quiet.mjs` checks the built app's traffic, and the checks job also runs it against the live site as a report: no repeats, rates once, nothing while idle. The live site's Currencies screen shows No rates yet; the direct rates address in #28 is the fix.
 - 2026-12-20 Claude Code: added the Android workflow, which builds a debug APK as a download on PRs and pushes to main that touch the app. Added on the speed pass PR at the owner's ask.
 - 2026-12-20 Claude Code: speed pass. Convert, Tools, Settings and the key
   list load as their own files (`src/components/screens.ts`) and are fetched

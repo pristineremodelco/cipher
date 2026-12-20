@@ -61,6 +61,18 @@ const origin = new URL(base).origin
 const browser = await launch()
 const t = tally(`traffic (${report ? 'report only, ' : ''}${base})`)
 const context = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true })
+// The browser's own look for a newer service worker does not show up as a
+// request, so count the calls that start one instead.
+await context.addInitScript(() => {
+  window.__updateChecks = 0
+  const proto = window.ServiceWorkerRegistration?.prototype
+  if (!proto) return
+  const original = proto.update
+  proto.update = function (...args) {
+    window.__updateChecks += 1
+    return original.apply(this, args)
+  }
+})
 const page = await context.newPage()
 const noise = []
 page.on('pageerror', (error) => noise.push(String(error)))
@@ -165,7 +177,7 @@ t.is('an idle calculator makes no requests', idle.length, 0)
 
 // 5. Flicking away and back many times: the update check is spaced out.
 phase = 'flick'
-const flickStart = log.length
+const checksBefore = await page.evaluate(() => window.__updateChecks)
 await page.evaluate(async () => {
   let hidden = false
   Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') })
@@ -176,9 +188,10 @@ await page.evaluate(async () => {
   }
 })
 await page.waitForTimeout(1500)
-const checks = log.slice(flickStart).filter((entry) => /\/sw\.js(\?|$)/.test(entry.url))
-console.log(`  hidden and shown 5 times: ${checks.length} update checks`)
-t.ok('switching apps does not check for updates every time', checks.length <= 1)
+const checks = (await page.evaluate(() => window.__updateChecks)) - checksBefore
+console.log(`  hidden and shown 5 times: ${checks} update checks`)
+// The first return looks; the rest fall inside the minute it waits between looks.
+t.is('switching apps checks for an update once, not every time', checks, 1)
 
 const failed = log.filter((entry) => entry.failed && !RATES.test(entry.url))
 for (const entry of failed) t.note(`a request failed: ${entry.url.replace(origin, '')}`)

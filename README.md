@@ -258,7 +258,7 @@ npm run dev
 npm run test:browser
 ```
 
-The rest, which needs a browser: 664 checks across nine suites. Every key on
+The rest, which needs a browser: 669 checks across ten suites. Every key on
 the pad pressed with the answer read back off the screen; what carries forward
 between presses and how far the history goes; a palette made from three colours
 and worn; every setting driven and its effect measured, from key corners to
@@ -266,8 +266,12 @@ operator contrast to each typeface drawing differently; the simple converter
 searched and answered; every tool opened and answered, with the one that needs
 a signal put through all three of the states it can be in; game sheets kept,
 busted, bid on, bowled and reloaded; a real service worker put through an
-update, banner and all; and the layout swept
+update, banner and all; the built app's own traffic, checked for repeats,
+rates fetched more than once, background requests while idle and an update
+check on every switch back; and the layout swept
 over twelve screen sizes in the calculator, both converter layouts and every tool.
+Set `QUIET_URL` to run that traffic check against any address, such as the
+live site; `QUIET_REPORT=1` prints what it finds without failing.
 
 Playwright is deliberately not a dependency, the same way sharp is not: both
 are check-once tools, and adding a browser download to the install for
