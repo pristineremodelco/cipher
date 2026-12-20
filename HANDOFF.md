@@ -70,8 +70,10 @@ No ads, no account, no network.
    Workers Builds publish each merge to main; check in the dashboard whether
    Workers Builds runs the tests, and turn one of them off.
 3. The privacy pages still name frankfurter.app; #15 rewrites them.
-4. Test the Android app on a phone (sideload a debug build) before a
-   release build.
+4. Test the Android app on a phone before a release build. The Android
+   workflow (2026-12-20, on the speed pass PR) builds a debug APK as a
+   download. A release build with a lasting key needs the key as Actions
+   secrets, which only the owner adds; never ask for it in chat.
 5. Optional later: attach a custom domain on the Worker under Settings,
    then Domains.
 
@@ -103,9 +105,10 @@ No ads, no account, no network.
   branches, `dependabot/npm_and_yarn/brace-expansion-2.1.8` and
   `dependabot/npm_and_yarn/serialize-javascript-7.1.5`, are still on GitHub
   and can be deleted: main's lockfile already has those versions.
-- `claude/project-thread-j0q4c0`: speed pass, draft PR (2026-12-20).
+- `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, draft PR #28 (2026-12-20).
 
 ## Log
+- 2026-12-20 Claude Code: added the Android workflow, which builds a debug APK as a download on PRs and pushes to main that touch the app. Added on the speed pass PR at the owner's ask.
 - 2026-12-20 Claude Code: speed pass. Convert, Tools, Settings and the key
   list load as their own files (`src/components/screens.ts`) and are fetched
   in the background once the calculator is up; the first file drops from

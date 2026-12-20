@@ -26,6 +26,9 @@ dashes in files or commits.
   The same push builds a root copy and publishes it to Cloudflare, once
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are Actions secrets.
   Unfinished work stays on a branch.
+- A pull request or push that changes `android/`, `capacitor.config.ts` or
+  the packages also builds a debug APK, kept as a download on the run.
+  Release signing keys are Actions secrets the owner adds; never ask for one.
 - The Cloudflare copy is static files, set up in `wrangler.jsonc`. A hand
   deploy, if the workflow cannot run, is `npm run build` with no BASE_PATH,
   then `npx wrangler deploy`.

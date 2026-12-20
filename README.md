@@ -312,6 +312,14 @@ it. A release build reads `CIPHER_KEYSTORE_FILE`, `CIPHER_KEYSTORE_PASSWORD`,
 `storeFile` is relative to the `android` directory, or an absolute path.
 That properties file and any keystore stay off the repository.
 
+The Android workflow builds the debug APK on GitHub whenever a pull request or
+a push to main changes `android/`, `capacitor.config.ts` or the packages, and
+it can be started by hand from the Actions tab. The file is under Artifacts
+on the run's page, zipped, for 30 days. Each run signs with a new debug key,
+so a newer APK installs only after the older one is removed, which clears
+that copy's history and settings. Changes to the calculator itself reach the
+app from the live site without a new APK.
+
 ## Layout
 
 ```
