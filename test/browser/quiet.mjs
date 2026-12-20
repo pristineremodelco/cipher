@@ -17,6 +17,10 @@ import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import { browser as launch, tally, KEY } from './harness.mjs'
 
+// Without this, Playwright does not report what the service worker itself
+// fetches, so the offline copy and the update checks would read as zero.
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1'
+
 const RATES = /api\.frankfurter\.(app|dev)\//
 const ANSWER = { base: 'USD', date: '2026-09-02', rates: { EUR: 0.9, GBP: 0.78, CAD: 1.35, JPY: 148 } }
 
