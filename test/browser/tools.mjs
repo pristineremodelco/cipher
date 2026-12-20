@@ -119,6 +119,9 @@ const RATES = { base: 'USD', date: '2026-08-28', rates: { USD: 1, EUR: 0.92, GBP
   const { context, page } = await open(browser, { settings: { mode: 'tools', tool: 'currency' } })
   const t = tally('currency, with nothing')
   await page.route(/api\.frankfurter\.(app|dev)\//, (route) => route.abort())
+  // Opening the page already asked the real service, and an answer it got
+  // is kept. This one is about having nothing.
+  await page.evaluate(() => localStorage.removeItem('calculator.rates.v1'))
   await page.reload({ waitUntil: 'networkidle' })
   await page.waitForSelector('.offline', { timeout: 15000 })
   t.is('it says there are no rates', (await page.textContent('.offline strong')).trim(), 'No rates yet')
@@ -161,6 +164,9 @@ const RATES = { base: 'USD', date: '2026-08-28', rates: { USD: 1, EUR: 0.92, GBP
       body: JSON.stringify({ base: 'USD', date: '2026-09-02', rates: { EUR: 0.9, GBP: 0.78, CAD: 1.35, JPY: 148 } }),
     }),
   )
+  // Drop what the real service answered when the page first opened, so the
+  // answer above is the one used.
+  await page.evaluate(() => localStorage.removeItem('calculator.rates.v1'))
   await page.reload({ waitUntil: 'networkidle' })
   await page.waitForSelector('.rates-bar', { timeout: 15000 })
   await page.waitForTimeout(500)
