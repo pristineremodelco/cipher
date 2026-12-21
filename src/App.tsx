@@ -1,19 +1,16 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { calculate, formatNumber, plainNumber } from './lib/calc'
 import { backspaceAt, chunkRuns, chunksOf, deleteAt, expressionOf, kindOf, pastedKeys, pressAt, pressValue, seed, type Caret } from './lib/calcinput'
 import { addEntry, clearUnsaved, loadTape, saveTape, type Tape, type TapeEntry } from './lib/calctape'
 import { uid } from './lib/uid'
 import { KEY_HINTS, ROWS, SCIENTIFIC, TYPED, type Key } from './components/keys'
-import { KeyList } from './components/KeyList'
 import { Backspace, Clock, Gear, Mark } from './components/Icons'
-import { SettingsPanel } from './components/SettingsPanel'
-import { Converter } from './components/Converter'
+import { Converter, KeyList, SettingsPanel, Tools, warmScreens } from './components/screens'
 import { Confirm } from './components/Confirm'
 import { HistoryList } from './components/History'
 import { Sheet } from './components/Sheet'
 import { useMedia } from './components/useSheet'
 import { fitToWidth, onReflow } from './components/fit'
-import { Tools } from './components/Tools'
 import { copyText, isNativeApp, shareText } from './native'
 import { useBuzz, useSettings, useSpell } from './store'
 
@@ -64,6 +61,9 @@ export default function App() {
   useEffect(() => {
     saveTape(tape)
   }, [tape])
+
+  // Once the calculator has drawn, fetch the other screens behind it.
+  useEffect(warmScreens, [])
 
   const format = useMemo(
     () => ({ decimals: settings.decimals, grouping: settings.grouping, padDecimals: settings.padDecimals }),
@@ -522,13 +522,17 @@ export default function App() {
   const covered = sciOpen || tapeOpen || settingsOpen || keysOpen
 
   /** Back in the pieces it was typed as, so it can be edited rather than only rubbed out whole. */
-  function putWorking(entry: TapeEntry) {
+  // Kept the same from one key press to the next, with the list itself
+  // memoised, so the history beside the keypad is not drawn again, row by
+  // row, every time a digit goes in. They only call setters, which never
+  // change, so nothing needs listing.
+  const putWorking = useCallback((entry: TapeEntry) => {
     setChunks(chunksOf(entry.expression))
     setCaret(null)
     setSettled(false)
     setTapeOpen(false)
-  }
-  function putAnswer(entry: TapeEntry) {
+  }, [])
+  const putAnswer = useCallback((entry: TapeEntry) => {
     setChunks(seed(plainNumber(entry.value)))
     setCaret(null)
     setWorked(entry.expression)
@@ -536,7 +540,7 @@ export default function App() {
     // The answer on show is the one Ans means.
     setLastAnswer(entry.value)
     setTapeOpen(false)
-  }
+  }, [])
   const clearHistory = (
     <Confirm
       ask={unsaved === tape.entries.length ? `Clear all ${unsaved}?` : `Clear ${unsaved} unsaved?`}
@@ -609,8 +613,10 @@ export default function App() {
 
       <div className="desk" inert={covered}>
       <main className="work">
-        {settings.mode === 'convert' ? <Converter /> : null}
-        {settings.mode === 'tools' ? <Tools /> : null}
+        <Suspense fallback={null}>
+          {settings.mode === 'convert' ? <Converter /> : null}
+          {settings.mode === 'tools' ? <Tools /> : null}
+        </Suspense>
         {settings.mode === 'calculate' ? (
         <>
         <section className="display">
@@ -814,11 +820,17 @@ export default function App() {
               Done
             </button>
           </div>
-          <KeyList />
+          <Suspense fallback={null}>
+            <KeyList />
+          </Suspense>
         </Sheet>
       ) : null}
 
-      {settingsOpen ? <SettingsPanel onClose={() => setSettingsOpen(false)} /> : null}
+      {settingsOpen ? (
+        <Suspense fallback={null}>
+          <SettingsPanel onClose={() => setSettingsOpen(false)} />
+        </Suspense>
+      ) : null}
     </div>
   )
 }

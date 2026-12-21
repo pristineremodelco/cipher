@@ -25,7 +25,9 @@ export type Rates = {
 }
 
 const KEY = 'calculator.rates.v1'
-const SOURCE = 'https://api.frankfurter.app/latest?from=USD'
+// The service's own address. The older api.frankfurter.app answers with a
+// redirect to this one, which cost every fetch an extra round trip.
+const SOURCE = 'https://api.frankfurter.dev/v1/latest?from=USD'
 
 /**
  * Names for the codes the source returns, so a picker reads "Canadian dollar"
