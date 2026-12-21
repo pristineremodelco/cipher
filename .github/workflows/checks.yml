@@ -55,3 +55,13 @@ jobs:
           cat dev.log
           exit 1
       - run: npm run test:browser
+      # The same traffic check, against the site that main last published, so
+      # the PR log shows the live numbers beside the ones for this branch. It
+      # reports and never fails the run: the live site is not this branch.
+      - name: Traffic on the live site (report only)
+        if: always()
+        continue-on-error: true
+        run: node test/browser/quiet.mjs
+        env:
+          QUIET_URL: https://cipher.pristineremodelco.workers.dev/
+          QUIET_REPORT: '1'

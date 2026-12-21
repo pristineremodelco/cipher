@@ -22,6 +22,9 @@ carry on without asking.
 - Work on your own branch and PR. Never edit a branch the other assistant is
   using.
 - Every merge to main waits for the owner's explicit OK. Merging can deploy.
+- A pull request or push that changes `android/`, `capacitor.config.ts` or
+  the packages also builds a debug APK, kept as a download on the run.
+  Release signing keys are Actions secrets the owner adds; never ask for one.
 - Never commit secrets, personal rule files (`*.mdc`), `.dev.vars`, `.env` files, or
   prompt logs (PROMPT-LOG.md).
 - No em dashes in files or commit messages.

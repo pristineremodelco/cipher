@@ -9,10 +9,32 @@
  */
 export function fitToWidth(element: HTMLElement | null, floor = 0.4): void {
   if (!element) return
-  let scale = 1
-  element.style.setProperty('--fit', '1')
-  while (element.scrollWidth > element.clientWidth + 1 && scale > floor) {
-    scale = Math.round((scale - 0.05) * 100) / 100
+  const step = (scale: number) => Math.max(floor, Math.floor(scale * 20) / 20)
+  let scale = Number(element.style.getPropertyValue('--fit')) || 1
+  const room = () => element.clientWidth + 1
+
+  // Measured before anything is written, so a reading that already sits right
+  // costs one look rather than a fresh layout. That matters on Convert, where
+  // every row is fitted again each time a digit goes in.
+  let width = element.scrollWidth
+  if (width <= room()) {
+    if (scale === 1) return
+    // It fits at a smaller size; it may be shorter now and fit at full size.
+    scale = 1
+    element.style.setProperty('--fit', '1')
+    width = element.scrollWidth
+    if (width <= room()) return
+  }
+
+  // Text grows in step with its size, so one measurement says roughly where
+  // it will fit. The loop below only finishes the last step or two.
+  const guess = step((scale * room()) / width)
+  if (guess !== scale) {
+    scale = guess
+    element.style.setProperty('--fit', String(scale))
+  }
+  while (element.scrollWidth > room() && scale > floor) {
+    scale = step(Math.round((scale - 0.05) * 100) / 100)
     element.style.setProperty('--fit', String(scale))
   }
 }
