@@ -34,10 +34,8 @@ No ads, no account, no network.
   and the page behind them is inert. At 1180 by 640 and up, history sits
   beside the keypad. Pull requests now also run the browser suites on
   GitHub (the `screens` job in `checks.yml`).
-- Branch `claude/project-thread-xwbxcf` (draft PR #15, not merged) rewrites
-  the privacy policy and terms for what Cipher actually does. It leaves
-  one bracketed placeholder: the effective date, set on the day it
-  merges. Children, liability and disputes are settled.
+- #15 rewrote the privacy policy and terms for what Cipher actually does,
+  effective December 20, 2026. Merged 2026-12-20 with the owner's OK.
 - Every push to `main` tests, builds and publishes to GitHub Pages at
   https://pristineremodelco.github.io/cipher/.
 - The same push also runs the Cloudflare workflow, which builds for the
@@ -85,9 +83,6 @@ No ads, no account, no network.
 
 ## Open questions
 
-- Legal pages (draft PR #15): only the effective date is left. Set it to
-  the day the PR merges, in all three copies (privacy.html, terms.html and
-  offline.html).
 - `src/lib/rates.ts` still asks `api.frankfurter.app`, which now redirects
   to `api.frankfurter.dev/v1`. It works with the extra hop. Moving the
   address is a separate change.
@@ -116,6 +111,9 @@ No ads, no account, no network.
   like leftovers of merged PRs. Check before deleting.
 
 ## Log
+- 2026-12-20 Claude Code: effective date set to December 20, 2026 on the
+  privacy and terms pages and the offline copy; #15 merged with the
+  owner's OK.
 - 2026-12-20 Claude Code: support and legal contact address is now
   contact@pristineremodelco.com (owner's request) in src/lib/support.ts,
   public/privacy.html, public/terms.html, public/support.html and both
