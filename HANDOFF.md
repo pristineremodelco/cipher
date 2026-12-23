@@ -31,6 +31,8 @@ No ads, no account, no network.
   and the page behind them is inert. At 1180 by 640 and up, history sits
   beside the keypad. Pull requests now also run the browser suites on
   GitHub (the `screens` job in `checks.yml`).
+- #15 rewrote the privacy policy and terms for what Cipher actually does,
+  effective December 22, 2026. Merged 2026-12-22 with the owner's OK.
 - Every push to `main` tests, builds and publishes to GitHub Pages at
   https://pristineremodelco.github.io/cipher/.
 - The same push also runs the Cloudflare workflow, which builds for the
@@ -64,17 +66,16 @@ No ads, no account, no network.
 
 ## Next steps
 
-1. Speed pass (2026-12-20) is a draft PR from `claude/project-thread-j0q4c0`.
-   Look at Convert, Tools and Settings on a phone after it merges.
+1. Speed pass (#28) merged 2026-12-20. Look at Convert, Tools and Settings
+   on a phone.
 2. Pick one deploy path. Both the Cloudflare workflow and Cloudflare's own
    Workers Builds publish each merge to main; check in the dashboard whether
    Workers Builds runs the tests, and turn one of them off.
-3. The privacy pages still name frankfurter.app; #15 rewrites them.
-4. Test the Android app on a phone before a release build. The Android
-   workflow (2026-12-20, on the speed pass PR) builds a debug APK as a
+3. Test the Android app on a phone before a release build. The Android
+   workflow (added in #28) builds a debug APK as a
    download. A release build with a lasting key needs the key as Actions
    secrets, which only the owner adds; never ask for it in chat.
-5. Optional later: attach a custom domain on the Worker under Settings,
+4. Optional later: attach a custom domain on the Worker under Settings,
    then Domains.
 
 ## Open questions
@@ -95,8 +96,7 @@ No ads, no account, no network.
 - #13 `docs/children-privacy`: Children section in the privacy policy and the
   offline copy, effective November 18, 2026.
 - #14 `claude/project-thread-53tiv9`: saved history (brief 27). Merged 2026-11-19.
-- #15 `claude/project-thread-xwbxcf`: privacy and terms rewrite, draft, waits
-  on the owner's decisions.
+- #15 `claude/project-thread-xwbxcf`: privacy and terms rewrite. Merged 2026-12-22.
 - #16 `claude/project-thread-ilpszx`: themes, keyboard keys and desktop
   (brief 28). Merged 2026-11-24.
 - #17 `claude/project-thread-53tiv9`: another take on brief 28. Closed; the
@@ -105,9 +105,12 @@ No ads, no account, no network.
   branches, `dependabot/npm_and_yarn/brace-expansion-2.1.8` and
   `dependabot/npm_and_yarn/serialize-javascript-7.1.5`, are still on GitHub
   and can be deleted: main's lockfile already has those versions.
-- `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, draft PR #28 (2026-12-20).
+- `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, #28. Merged 2026-12-20.
 
 ## Log
+- 2026-12-22 Claude Code: effective date set to December 22, 2026, the
+  merge date, on the privacy and terms pages and the offline copy; #15
+  merged with the owner's OK.
 - 2026-12-20 Claude Code: on #28, the support address is now contact@pristineremodelco.com in Settings, the support, privacy and terms pages and the offline copy (the owner's choice for all his apps). New browser suite `quiet.mjs` checks the built app's traffic, and the checks job also runs it against the live site as a report: no repeats, rates once, nothing while idle. The live site's Currencies screen shows No rates yet; the direct rates address in #28 is the fix.
 - 2026-12-20 Claude Code: added the Android workflow, which builds a debug APK as a download on PRs and pushes to main that touch the app. Added on the speed pass PR at the owner's ask.
 - 2026-12-20 Claude Code: speed pass. Convert, Tools, Settings and the key
@@ -123,6 +126,27 @@ No ads, no account, no network.
   under 30px tall; it is now 36px. Lint,
   308 unit tests and the build pass here; the browser suites run in the
   `screens` job on the PR (no browser in this session).
+- 2026-12-20 Claude Code: support and legal contact address is now
+  contact@pristineremodelco.com (owner's request) in src/lib/support.ts,
+  public/privacy.html, public/terms.html, public/support.html and both
+  sections of public/offline.html. On draft PR #15.
+- 2026-11-19 Claude Code: privacy and terms rewritten for Cipher, checked
+  against the code on main. Privacy now lists every stored key (settings,
+  the 200-entry tape and memory, score sheets and player names, cached
+  rates, the app's own files), the sunset location setting (rounded,
+  kept on the device, forgotten when switched off), that health tool
+  inputs are never saved, Frankfurter at frankfurter.dev, both hosts, and
+  Android backup exclusion. Terms add result limits per tool family,
+  including that Ovulation is not birth control. Owner decisions left as
+  brackets. public/privacy.html, public/terms.html and the matching
+  sections of public/offline.html carry identical text. Draft PR #15.
+  After #14 merged, main was merged in and the privacy text now covers
+  saved history: up to 100 saved entries with notes, kept apart from the
+  200, and dates and times on each entry. 2026-12-20: the owner chose
+  all ages, with a note that children under 13 should have a parent's
+  permission. Same day: $50 liability cap; disputes in small claims
+  court in the county named in the terms, or that county's state courts
+  if too large; no arbitration. Only the effective date is left.
 - 2026-12-07 Claude Code: added the owner's date and password form rules (set
   2026-12-06) to CLAUDE.md and AGENTS.md. Docs only. Not yet following them:
   the date input in the tools form (src/components/Form.tsx) is the browser's
