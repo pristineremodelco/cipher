@@ -32,7 +32,7 @@ No ads, no account, no network.
   beside the keypad. Pull requests now also run the browser suites on
   GitHub (the `screens` job in `checks.yml`).
 - #15 rewrote the privacy policy and terms for what Cipher actually does,
-  effective December 20, 2026. Merged 2026-12-20 with the owner's OK.
+  effective December 22, 2026. Merged 2026-12-22 with the owner's OK.
 - Every push to `main` tests, builds and publishes to GitHub Pages at
   https://pristineremodelco.github.io/cipher/.
 - The same push also runs the Cloudflare workflow, which builds for the
@@ -66,13 +66,13 @@ No ads, no account, no network.
 
 ## Next steps
 
-1. Speed pass (2026-12-20) is a draft PR from `claude/project-thread-j0q4c0`.
-   Look at Convert, Tools and Settings on a phone after it merges.
+1. Speed pass (#28) merged 2026-12-20. Look at Convert, Tools and Settings
+   on a phone.
 2. Pick one deploy path. Both the Cloudflare workflow and Cloudflare's own
    Workers Builds publish each merge to main; check in the dashboard whether
    Workers Builds runs the tests, and turn one of them off.
 3. Test the Android app on a phone before a release build. The Android
-   workflow (2026-12-20, on the speed pass PR) builds a debug APK as a
+   workflow (added in #28) builds a debug APK as a
    download. A release build with a lasting key needs the key as Actions
    secrets, which only the owner adds; never ask for it in chat.
 4. Optional later: attach a custom domain on the Worker under Settings,
@@ -96,8 +96,7 @@ No ads, no account, no network.
 - #13 `docs/children-privacy`: Children section in the privacy policy and the
   offline copy, effective November 18, 2026.
 - #14 `claude/project-thread-53tiv9`: saved history (brief 27). Merged 2026-11-19.
-- #15 `claude/project-thread-xwbxcf`: privacy and terms rewrite, draft, waits
-  on the owner's decisions.
+- #15 `claude/project-thread-xwbxcf`: privacy and terms rewrite. Merged 2026-12-22.
 - #16 `claude/project-thread-ilpszx`: themes, keyboard keys and desktop
   (brief 28). Merged 2026-11-24.
 - #17 `claude/project-thread-53tiv9`: another take on brief 28. Closed; the
@@ -106,12 +105,12 @@ No ads, no account, no network.
   branches, `dependabot/npm_and_yarn/brace-expansion-2.1.8` and
   `dependabot/npm_and_yarn/serialize-javascript-7.1.5`, are still on GitHub
   and can be deleted: main's lockfile already has those versions.
-- `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, draft PR #28 (2026-12-20).
+- `claude/project-thread-j0q4c0`: speed pass and the Android APK workflow, #28. Merged 2026-12-20.
 
 ## Log
-- 2026-12-20 Claude Code: effective date set to December 20, 2026 on the
-  privacy and terms pages and the offline copy; #15 merged with the
-  owner's OK.
+- 2026-12-22 Claude Code: effective date set to December 22, 2026, the
+  merge date, on the privacy and terms pages and the offline copy; #15
+  merged with the owner's OK.
 - 2026-12-20 Claude Code: on #28, the support address is now contact@pristineremodelco.com in Settings, the support, privacy and terms pages and the offline copy (the owner's choice for all his apps). New browser suite `quiet.mjs` checks the built app's traffic, and the checks job also runs it against the live site as a report: no repeats, rates once, nothing while idle. The live site's Currencies screen shows No rates yet; the direct rates address in #28 is the fix.
 - 2026-12-20 Claude Code: added the Android workflow, which builds a debug APK as a download on PRs and pushes to main that touch the app. Added on the speed pass PR at the owner's ask.
 - 2026-12-20 Claude Code: speed pass. Convert, Tools, Settings and the key
